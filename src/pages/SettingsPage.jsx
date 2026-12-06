@@ -995,14 +995,14 @@ function SettingsPage() {
                                                             <option value="лекция">Лекция</option>
                                                             <option value="практика">Практика</option>
                                                         </select>
-                                                        <input
-                                                            type="text"
+                                                        <select
                                                             value={editingDiscipline.teacher}
                                                             onChange={(e) => setEditingDiscipline({ ...editingDiscipline, teacher: e.target.value })}
-                                                            placeholder="Преподаватель"
                                                             style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #ddd', flex: 1 }}
-                                                            onKeyDown={(e) => handleKeyDown(e, saveDisciplineEdit)}
-                                                        />
+                                                        >
+                                                            <option value="">Преподаватель</option>
+                                                            {teachers.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
+                                                        </select>
                                                         <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', width: 'fit-content', cursor: 'pointer' }}>
                                                             <input
                                                                 type="checkbox"
